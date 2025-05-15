@@ -1,0 +1,105 @@
+const API_URL = "http://localhost:3000";
+
+// 사용자 정보 등록 함수
+const joinUser = (requestData) => {
+  fetch(`${API_URL}/api/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(requestData),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+        if(data.message === '등록 완료') {
+            alert('회원가입 완료');
+            window.location.href = `/`;
+        }
+        else {
+            alert(data.message);
+        }
+    })
+    .catch((error) => {
+      console.error("사용자 등록 Error: ", error);
+      alert("사용자 등록 중 오류가 발생했습니다.");
+  });
+};
+
+// 아이디 중복 확인
+const checkId = async (userId) => {
+  return fetch(`${API_URL}/api/join/${userId}`)
+    .then((response) => response.json())
+    .catch((error) => {
+      console.error("사용자 조회 Error: ", error);
+      alert("사용자 조회 중 요류가 발생했습니다.");
+  });
+};
+
+window.onload = async function() {
+    let userId = document.getElementById('userId').value;
+
+    let check = 0;
+
+    // 아이디 중복 확인
+    checkIdBtn.addEventListener('click', async function(e) {
+        e.preventDefault();
+
+        userId = document.getElementById('userId').value;
+
+        if (!userId) {
+            alert('아이디를 입력해주세요');
+            return;
+        }
+
+        const isUser = await checkId(userId);
+        console.log('아이디 존재 여부:', isUser.exist);
+        if (isUser.exist) {
+            alert('이미 존재하는 아이디입니다.');
+            check = 0;
+            return;
+        }
+        else {
+            alert('가입가능한 아이디입니다.');
+            check = 1;
+            return;
+        }
+    })
+
+    // 회원가입 버튼 클릭
+    joinBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const password = document.getElementById('password').value;
+        const name = document.getElementById('name').value;
+        
+
+        if (!userId) {
+            alert('아이디를 입력해주세요');
+            return;
+        }
+        if (!password) {
+            alert('비밀번호를 입력해주세요.');
+            return;
+        }
+        if (!name) {
+            alert('이름을 입력해주세요.');
+            return;
+        }
+        if (!check) {
+            alert('아이디 중복확인을 해야합니다.');
+        }
+
+        const joinData = {
+            userId, password, name
+        }
+
+        joinUser(joinData);
+        window.location.href = `/`;
+    })
+
+    returnBtn.addEventListener('click', function(e) {
+        e.preventDefault(); 
+        window.location.href = `/`;
+    })
+
+}

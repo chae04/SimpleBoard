@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update</title>
+
+    <link rel="stylesheet" href="./css/boardUpdate.css">
+    <script src="./js/boardUpdate.js"></script>
+</head>
+<body>
+    <div id="header">
+        <a href="/home">목록보기</a>
+        <a href="/form">글쓰기</a>
+    </div>
+    <form>
+        <input type="text" id="title" placeholder="제목을 입력하세요." maxlength="50" minlength="2">
+        <textarea id="content" rows="30" placeholder="내용을 입력하세요."></textarea>
+        <p id="textLength"></p>
+
+        <div id="buttonBar">
+            <button id="returnBtn">돌아가기</button>
+            <button id="saveBtn">저장</button>
+        </div>
+    </form>
+    
+</body>
+</html>

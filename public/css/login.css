@@ -1,0 +1,33 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    border: 1px solid black;
+}
+
+#userId {
+    width: 30%;
+}
+
+#password {
+    width: 30%;
+}
+
+.inputBox {
+    width: 70%;
+}
+
+#loginBtn {
+    width: 30%;
+}
+
+#joinBtn {
+    width: 30%;
+}

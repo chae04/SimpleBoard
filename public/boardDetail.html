@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail</title>
+
+    <link rel="stylesheet" href="./css/boardDetail.css">
+    <script src="./js/boardDetail.js"></script>
+</head>
+<body>
+    <div id="header">
+        <a href="/home">목록보기</a>
+        <a href="/form">글쓰기</a>
+    </div>
+    <div id="bodyBox">
+
+        <div id="container">
+            <div id="topBox">
+                <p id="title"></p>
+                <div id="cnt">
+                    <div class="cntRow">댓글 수: <p id="commentCount"></p></div>
+                    <div class="cntRow">좋아요 수: <p id="likeCount"></p></div>
+                </div>
+                <button id="likeBtn">🤍</button>
+            </div>
+            
+            <br>
+    
+            <div id="info">
+                <p id="userId">작성자: </p>
+                <p id="postedAt">작성일: </p>
+            </div>
+    
+            <p id="content"></p>
+        </div>
+
+        <hr id="line" />
+
+        <form id="commentBox">
+            <input type="text" id="commentInput" placeholder="댓글을 남겨보세요">
+            <button id="regBtn">등록</button>
+        </form>
+        <p id="comment"></p>
+
+        <hr id="line" />
+
+        <div id="buttonBar">
+            <button id="returnBtn">돌아가기</button>
+            <button id="editBtn">수정</button>
+            <button id="delBtn">삭제</button>
+        </div>
+
+        
+    </div>
+    
+</body>
+</html>
