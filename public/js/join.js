@@ -71,7 +71,6 @@ window.onload = async function() {
 
         const password = document.getElementById('password').value;
         const name = document.getElementById('name').value;
-        
 
         if (!userId) {
             alert('아이디를 입력해주세요');
@@ -87,8 +86,9 @@ window.onload = async function() {
         }
         if (!check) {
             alert('아이디 중복확인을 해야합니다.');
+            return;
         }
-
+    
         const joinData = {
             userId, password, name
         }

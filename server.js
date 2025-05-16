@@ -1,5 +1,6 @@
 const express = require('express');
 const session = require('express-session');
+const bcrypt = require('bcrypt');
 const app = express();
 const port = 3000;
 const pool = require('./database'); // 모듈화된 db.js 불러오기
@@ -33,16 +34,30 @@ app.get('/', function(req, res) {
 
 app.post('/api/login', function(req, res) {
     const { userId, password } = req.body;
-    const sql = 'SELECT * from users WHERE userId = ? AND password = ?';
-    pool.query(sql, [userId, password], (err, rows) => {
-        if (rows.length > 0) {
-            req.session.userId = userId;
-            console.log(req.session);
-            res.status(200).json({message: '로그인 성공'});
+    const sql = 'SELECT * from users WHERE userId = ?';
+    pool.query(sql, [userId], (err, rows) => {
+
+        if (err) {
+            console.error('DB에러:', err);
+            return res.status(500).json({message: 'DB'});
         }
-        else {
-            res.status(401).json({message: '아이디 또는 비밀번호가 일치하지 않습니다.'});
+        if (rows.length == 0) {
+            return res.status(401).json({message: '존재하지 않는 아이디입니다.'});
         }
+
+        const hashedPW = rows[0].password;
+        bcrypt.compare(password, hashedPW, (err, same) => { 
+            console.log(same) ;
+
+            if (same) {
+                req.session.userId = userId;
+                console.log(req.session);
+                res.status(200).json({message: '로그인 성공'});
+            }
+            else {
+                res.status(401).json({message: '아이디 또는 비밀번호가 일치하지 않습니다.'});
+            }
+        });
     })
 })
 
@@ -69,14 +84,23 @@ app.get('/join', function(req, res) {
 app.post('/api/register', function(req, res) {
     const { userId, password, name} = req.body;
 
-    const sql = 'INSERT INTO users (userId, password, name) VALUES (?, ?, ?)';
-    pool.query(sql, [userId, password, name], (err, result) => {
+    bcrypt.hash(password, 10, (err, hashedPW) => { 
         if (err) {
-            console.error('DB 저장 에러:', err);
-            return res.status(500).json({message: 'DB에러'});
+            console.error('비밀번호 암호화 에러:', err);
+            return res.status(500).json({message: '암호화 실패'});
         }
-        res.status(200).json({message: '사용자 등록 완료'});
-    })
+        console.log('암호화된 비밀번호', hashedPW);
+
+        const sql = 'INSERT INTO users (userId, password, name) VALUES (?, ?, ?)';
+        pool.query(sql, [userId, hashedPW, name], (err, result) => {
+            if (err) {
+                console.error('DB 저장 에러:', err);
+                return res.status(500).json({message: 'DB에러'});
+            }
+            res.status(200).json({message: '사용자 등록 완료'});
+        })
+    });        
+    
 })
 
 // 회원가입 아이디 중복 확인
@@ -279,7 +303,7 @@ app.get('/api/countlike/:id', function(req, res) {
             console.error('DB 에러:', err);
             return res.status(500).json({message: 'DB에러'});
         }
-        console.log(postId, '의 좋아요 수', Number(rows[0].count));
+        // console.log(postId, '의 좋아요 수', Number(rows[0].count));
         res.json({ count:  Number(rows[0].count) });
     })
 })
