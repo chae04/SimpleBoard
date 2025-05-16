@@ -279,6 +279,7 @@ app.get('/api/countlike/:id', function(req, res) {
             console.error('DB 에러:', err);
             return res.status(500).json({message: 'DB에러'});
         }
+        console.log(postId, '의 좋아요 수', Number(rows[0].count));
         res.json({ count:  Number(rows[0].count) });
     })
 })

@@ -13,20 +13,49 @@ const getBorads = async () => {
     });
 };
 
+// 좋아요 수
+const likeCnt = async (postId) => {
+  return fetch(`${API_URL}/api/countlike/${postId}`)
+    .then((response) => response.json())
+    .catch((error) => {
+      console.error("좋아요 수 조회 Error: ", error);
+      alert("좋아요 수 조회 중 요류가 발생했습니다.");
+  });
+};
+
+// 댓글 수
+const commentCnt = async (postId) => {
+  return fetch(`${API_URL}/api/countcomment/${postId}`)
+    .then((response) => response.json())
+    .catch((error) => {
+      console.error("댓글 수 조회 Error: ", error);
+      alert("댓글 수 조회 중 요류가 발생했습니다.");
+  });
+};
+
 window.onload = async function() {
     const data = await getBorads();
     console.log(data);
     dataLength = data.length;
     let boardList = '';
     const pageNumBar = document.getElementById('pageNumBar');
+    let likeData, likeCount;
+    let commentData, commentCount;
 
     for (var i = 0; i < data.length; i++) {
+        likeData = await likeCnt(data[i].postId);
+        likeCount = likeData.count;
+
+        commentData = await commentCnt(data[i].postId);
+        commentCount = commentData.count;
+
         boardList = ''; // 초기화
         boardList += '<tr>';
         boardList += `<td class="postId">${data[i].postId}</td>`;
-        boardList += `<td id="title"><a href="/detail?id=${data[i].postId}">${data[i].title}</a></td>`;
+        boardList += `<td id="title"><a href="/detail?id=${data[i].postId}">${data[i].title} <span style="color: grey">[ ${commentCount} ]</span> </a></td>`;
         boardList += `<td class="userId">${data[i].userId}</td>`;
         boardList += `<td class="postedAt">${data[i].postedAt.substring(0, 10)}</td>`;
+        boardList += `<td class="likeCnt">${likeCount}</td>`;
         boardList += `</tr>`;
         arr[i] = boardList;     // 배열에 추가
 
