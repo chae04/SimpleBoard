@@ -249,7 +249,7 @@ window.onload = async function() {
   delBtn.addEventListener('click', function(e) {
     e.preventDefault();
 
-    if (confirm('삭제하시겠습니까?') == true) {
+    if (confirm('삭제하시면 댓글과 좋아요 기록도 모두 사라집니다. 삭제하시겠습니까?') == true) {
       deleteBoard(postNum);
       window.location.href = `/home`;
     }
