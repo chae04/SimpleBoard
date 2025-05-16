@@ -1,9 +1,12 @@
 const express = require('express');
 const session = require('express-session');
 const bcrypt = require('bcrypt');
-const app = express();
 const port = 3000;
 const pool = require('./database'); // 모듈화된 db.js 불러오기
+const cors = require('cors');   // 그냥 잠깐 배포해보기..
+const app = express();
+
+app.use(cors());
 
 app.use(express.static(__dirname + '/public'));
 app.use(express.json());
