@@ -48,9 +48,9 @@ window.onload = async function() {
 
   // 내용 최대 길이 제한
   content.addEventListener("input", function() {
-    if (content.value.length > 1500) {
-      alert("내용은 최대 1500자까지 입력할 수 있습니다.");
-      content.value = content.value.slice(0, 1500);
+    if (content.value.length > 2000) {
+      alert("내용은 최대 2000자까지 입력할 수 있습니다.");
+      content.value = content.value.slice(0, 2000);
     }
   })
 
@@ -59,12 +59,12 @@ window.onload = async function() {
     e.preventDefault();
 
     // 제목, 내용 최소 길이 제한
-    if (title.value.length < 2) {
-      alert('제목은 2자 이상 입력해주세요.');
+    if (title.value.length < 1) {
+      alert('제목을 입력해주세요.');
       return;
     }
-    if (content.value.length < 2) {
-      alert('내용은 2자 이상 입력해주세요.');
+    if (content.value.length < 1) {
+      alert('내용을 입력해주세요.');
       return;
     }
 

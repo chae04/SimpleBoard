@@ -39,11 +39,11 @@ window.onload = async function() {
     .then(response => response.json())
     .then(data => {
       if (data.isLoggedIn && data.userId) {
-        userIdInput.value = data.userId;
+        userIdInput.innerHTML += data.userId;
       }
       else {
         console.log('로그인되지 않은 사용자입니다.');
-        userIdInput.value='로그인필요';
+        userIdInput.innerHTML += '로그인필요';
       }
   })
 
@@ -57,17 +57,9 @@ window.onload = async function() {
 
   // 내용 최대 길이 제한
   contentInput.addEventListener("input", function() {
-    if (content.value.length > 1500) {
-      alert("내용은 최대 1500자까지 입력할 수 있습니다.");
-      content.value = content.value.slice(0, 1500);
-    }
-  })
-
-  // 작성자 최대 길이 제한
-  userIdInput.addEventListener("input", function() {
-    if (writer.value.length > 10) {
-      alert("이름은 최대 10자까지 입력할 수 있습니다.");
-      userId.value = writer.value.slice(0, 10);
+    if (content.value.length > 2000) {
+      alert("내용은 최대 2000자까지 입력할 수 있습니다.");
+      content.value = content.value.slice(0, 2000);
     }
   })
 
@@ -76,16 +68,12 @@ window.onload = async function() {
     e.preventDefault();
 
     // 제목, 내용 최소 길이 제한
-    if (title.value.length < 2) {
-      alert('제목은 2자 이상 입력해주세요.');
+    if (title.value.length < 1) {
+      alert('제목을 입력해주세요.');
       return;
     }
-    if (content.value.length < 2) {
-      alert('내용은 2자 이상 입력해주세요.');
-      return;
-    }
-    if (userId.value.length < 1) {
-      alert('이름을 입력해주세요.');
+    if (content.value.length < 1) {
+      alert('내용을 입력해주세요');
       return;
     }
 
