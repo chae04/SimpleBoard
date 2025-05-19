@@ -240,7 +240,7 @@ app.post('/api/newcomment', function(req, res) {
 app.get('/api/commentlist/:id', function(req, res) {
     const postId = req.params.id;
 
-    const sql = 'SELECT users.userId, content, createdAt, name FROM comments JOIN users ON comments.userId = users.userId WHERE postId = ? ORDER BY commentId DESC;'
+    const sql = 'SELECT commentId, users.userId, content, createdAt, name FROM comments JOIN users ON comments.userId = users.userId WHERE postId = ? ORDER BY commentId DESC;'
     pool.query(sql, [postId], (err, rows) => {
         if (err) {
             console.error('DB 에러:', err);

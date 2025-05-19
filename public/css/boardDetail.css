@@ -1,10 +1,7 @@
 * {
     margin: 0;
     padding: 0;
-}
-
-body {
-    margin: auto;
+    box-sizing: border-box;
 }
 
 a {
@@ -14,11 +11,11 @@ a {
 
 #header {
     height: 100px;
-    background-color: rgb(236, 236, 236);
+    background-color: rgb(229, 234, 244);
     padding: 0 20px;
     display: flex;
     justify-content: right;
-    border-bottom: 2px solid rgb(187, 187, 187);
+    border-bottom: 2px solid rgb(157, 173, 205);
 }
 
 #header > a {
@@ -27,7 +24,7 @@ a {
 }
 
 #header > a:hover {
-    color: rgb(98, 98, 216);
+    color: rgb(95, 123, 178);
 }
 
 #container {
@@ -50,13 +47,13 @@ a {
     font-weight: bold;
     padding: 10px 0;
     font-size: 2em;
-    border-bottom: 3px solid rgb(98, 98, 216);
+    border-bottom: 3px solid rgb(157, 173, 205);
 }
 
 #cnt {
     padding: 5px;
     width: 100px;
-    border-bottom: 3px solid rgb(98, 98, 216);
+    border-bottom: 3px solid rgb(157, 173, 205);
 }
 
 .cntRow {
@@ -82,36 +79,39 @@ a {
     margin: 20px auto;
     padding: 20px;
     box-sizing: border-box;
-    background-color:rgb(233, 232, 232);
+    background-color: rgb(229, 234, 244);
     border-radius: 10px;
 }
 
 #buttonBar {
     width: 100%;
-    margin: 0 auto;
+    /* margin: 0 auto; */
     display: flex;
     justify-content: right;
 }
 
 #returnBtn, #editBtn, #delBtn {
-    margin-top: 50px;
+    margin-bottom: 30px;
 }
 
 #bodyBox {
     width: 80%;
     margin: 30px auto;
     padding: 30px;
-    border: 2px solid rgb(189, 189, 189);
+    border: 2px solid rgb(157, 173, 205);
     border-radius: 20px;
 }
 
 #line {
     margin: 10px 0px 10px 0px;
+    border: 0.5px solid rgb(157, 173, 205);
 }
 
 #commentBox {
     display: flex;
     align-items: flex-end;
+    margin-top: 30px;
+    padding: 5px 0px 10px 0px;
 }
 
 #commentInput {
@@ -124,15 +124,19 @@ a {
 }
 
 button {
-    width: 8%;
+    width: 120px;
     margin-left: 1%;
     padding: 10px 20px;
     font-size: 13px;
-    background-color: rgb(98, 98, 216);
     color: #fff;
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    background-color: rgb(157, 173, 205);
+}
+
+button:hover {
+    background-color: rgb(95, 123, 178);
 }
 
 .comments {
@@ -152,6 +156,10 @@ button {
     background-color: white;
     width: 70px;
     color: grey;
+}
+
+.delComment:hover {
+    color: white;
 }
 
 #commentCount, #likeCount {

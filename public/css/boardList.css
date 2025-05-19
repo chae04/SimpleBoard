@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 a {
@@ -9,30 +10,30 @@ a {
 }
 
 table, th, td {
-    border-bottom: 1px solid rgb(184, 184, 184);
+    border-bottom: 1px solid rgb(157, 173, 205);
     border-collapse: collapse;
     padding: 15px 5px;
 }
 
 tr:hover {
-    background-color: rgba(224, 224, 224, 0.397);
+    background-color: rgb(244, 246, 251);
 }
 
 th {
-    background-color: rgb(221, 221, 221);
+    background-color: rgb(229, 234, 244);
 }
 
 thead {
-    border-top: 1px solid gray;
+    border-top: 1px solid rgb(157, 173, 205);
 }
 
 #header {
     height: 100px;
-    background-color: rgb(236, 236, 236);
+    background-color: rgb(229, 234, 244);
     padding: 0 20px;
     display: flex;
     justify-content: right;
-    border-bottom: 2px solid rgb(187, 187, 187);
+    border-bottom: 2px solid rgb(157, 173, 205);
 }
 
 #header > a {
@@ -41,7 +42,7 @@ thead {
 }
 
 #header > a:hover {
-    color: rgb(98, 98, 216);
+    color: rgb(95, 123, 178);
 }
 
 #listTable {
@@ -93,7 +94,7 @@ thead {
     display: flex;
     justify-content: center;
     background-color: white;
-    border-top: 1px solid rgb(187, 187, 187);
+    border-top: 1px solid  rgb(157, 173, 205);
     padding: 10px 0;
     z-index: 10;
 }
@@ -102,20 +103,14 @@ thead {
     color:rgb(78, 136, 241);
 }
 
-button {
-    padding: 5px;
-    margin: 5px;
-    width: 30px;
-    color: black;
+.pageNum {
+    width: 25px;
+    height: 25px;
     border: none;
-}
-
-button:hover {
-    background-color: rgb(78, 136, 241);
-    color: white;
+    margin: 5px;
 }
 
 .changeColor {
-    background-color: rgb(78, 136, 241);
+    background-color:  rgb(157, 173, 205);
     color: white;
 }
