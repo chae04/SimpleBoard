@@ -39,14 +39,29 @@
     height: 30px;
 }
 
-#password {
-    width: 60%;
+#pwCheckBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     height: 30px;
+    position: relative;
+}
+
+#checkPassword {
+    padding-right: 80px;
+}
+
+#pwCheckMessage {
+    position: absolute;
+    right: 22%;
+    font-size: 0.8em;
+    top: 50%;
+    color: red;
+    transform: translateY(-50%);
 }
 
 button {
-    color: black;
-    border: none;
     color: black;
     border: none;
     width: 60%;
