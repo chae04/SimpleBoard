@@ -53,7 +53,7 @@ window.onload = async function() {
         boardList += '<tr>';
         boardList += `<td class="postId">${data[i].postId}</td>`;
         boardList += `<td id="title"><a href="/detail?id=${data[i].postId}">${data[i].title} <span style="color: grey">[ ${commentCount} ]</span> </a></td>`;
-        boardList += `<td class="userId">${data[i].userId}</td>`;
+        boardList += `<td class="name">${data[i].name}</td>`;
         boardList += `<td class="postedAt">${data[i].postedAt.substring(0, 10)}</td>`;
         boardList += `<td class="likeCnt">${likeCount}</td>`;
         boardList += `</tr>`;

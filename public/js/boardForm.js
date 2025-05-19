@@ -26,24 +26,39 @@ const getBoardDtl = async (postId) => {
   });
 };
 
+// 사용자 이름 조회 함수
+const getUserName = async (userId) => {
+  return fetch(`${API_URL}/api/name/${userId}`)
+    .then((response) => response.json())
+    .then((data) => data[0])
+    .catch((error) => {
+      console.error("사용자 이름 조회 Error: ", error);
+      alert("사용자 이름 조회 중 요류가 발생했습니다.");
+  });
+};
+
 window.onload = async function() {
 
   const titleInput = document.getElementById('title');
   const contentInput = document.getElementById('content');
-  const userIdInput = document.getElementById('userId');
+  const nameInput = document.getElementById('name');
   const returnBtn = document.getElementById('returnBtn');
   const regBtn = document.getElementById('regBtn');
 
-  // 현재 로그인된 사용자 아이디를 작성자 칸에 출력
+  // 현재 로그인된 사용자 이름을 작성자 칸에 출력
   fetch(`${API_URL}/api/user-info`)
     .then(response => response.json())
     .then(data => {
       if (data.isLoggedIn && data.userId) {
-        userIdInput.innerHTML += data.userId;
+        getUserName(data.userID).then(userData => {
+          console.log(getUserName(data.userId).name);
+          nameInput.innerHTML += userData.name;
+        })
+        
       }
       else {
         console.log('로그인되지 않은 사용자입니다.');
-        userIdInput.innerHTML += '로그인필요';
+        nameInput.innerHTML += '로그인필요';
       }
   })
 

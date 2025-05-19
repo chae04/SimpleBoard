@@ -176,6 +176,7 @@ window.onload = async function() {
   const commentData = await getComment(postNum);
   const commentInput = document.getElementById('commentInput');
 
+  console.log(data);
   await likeState();
 
   // 게시물 출력
@@ -187,10 +188,8 @@ window.onload = async function() {
     commentCount.innerHTML = data.count;
   })
 
-
-  
-  const userId = document.getElementById('userId');
-  userId.innerHTML += data.userId;
+  const name = document.getElementById('name');
+  name.innerHTML += data.name;
 
   const postedAt = document.getElementById('postedAt');
   postedAt.innerHTML += data.postedAt.substring(0, 10);
@@ -213,7 +212,7 @@ window.onload = async function() {
         for(i=0; i < commentData.length; i++) {
           commentListHtml += `
           <div class="comments">
-            ${commentData[i].userId}: ${commentData[i].content} 
+            ${commentData[i].name}: ${commentData[i].content} 
             <div class="commentInfo">
               <span style="color: grey;">(${commentData[i].createdAt.substring(0, 10)})</span>
               ${loginData.userId == commentData[i].userId ? `<button class="delComment" onClick="handleComment(${commentData[i].commentId})">삭제</button>` : ''}

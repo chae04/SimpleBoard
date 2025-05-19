@@ -109,7 +109,7 @@ app.post('/api/register', function(req, res) {
 app.get('/api/join/:id', function(req, res) {
     const userId = req.params.id;
 
-    const sql = 'SELECT * FROM users WHERE userId = ?';
+    const sql = 'SELECT userId FROM users WHERE userId = ?';
     pool.query(sql, [userId], (err, rows) => {
         if (err) {
             console.error('DB 에러:', err);
@@ -126,7 +126,8 @@ app.get('/home', checkLoggedIn, function(req, res) {
 });
 
 app.get('/api/list', function(req, res) {
-    pool.query('SELECT * FROM posts ORDER BY postId DESC', (err, rows) => {
+    const sql = 'SELECT postId, users.userId, postedAt, title, content, name FROM posts JOIN users ON posts.userId = users.userId ORDER BY postId DESC;'
+    pool.query(sql, (err, rows) => {
         if (err) {
             console.error('DB 에러:', err);
             return res.status(500).json({message: 'DB에러'});
@@ -143,7 +144,8 @@ app.get('/detail', checkLoggedIn, function(req, res) {
 app.get('/api/detail/:id', function(req, res) {
     const postId = req.params.id;
     
-    pool.query('SELECT * FROM posts WHERE postId = ?', [postId], (err, rows) => {
+    const sql = 'SELECT postId, users.userId, postedAt, title, content, name FROM posts JOIN users ON posts.userId = users.userId WHERE postId = ?;'
+    pool.query(sql, [postId], (err, rows) => {
         if (err) {
             console.log('DB 에러 (게시물 상세 조회):', err);
             return res.status(500).json({message: 'DB에러'});
@@ -163,6 +165,7 @@ app.get('/form', checkLoggedIn, function(req, res) {
 app.post('/api/new', function(req, res) {
     const { title, content } = req.body;
     const userId = req.session.userId;
+    content.replace(/\n/g, "<br>");
 
     const sql = 'INSERT INTO posts (userId, title, content) VALUES (?, ?, ?)';
     pool.query(sql, [userId, title, content], (err, result) => {
@@ -171,6 +174,19 @@ app.post('/api/new', function(req, res) {
             return res.status(500).json({message: 'DB에러'});
         }
         res.status(200).json({message: '게시물 등록 완료'});
+    })
+})
+
+// 사용자 이름 조회
+app.get('/api/name/:id', function(req, res) {
+    const userId = req.session.userId;
+    const sql = 'SELECT userId, name FROM users WHERE userId = ?;'
+    pool.query(sql, [userId], (err, rows) => {
+        if (err) {
+            console.error('DB 에러:', err);
+            return res.status(500).json({message: 'DB에러'});
+        }
+        res.json(rows);
     })
 })
 
@@ -224,7 +240,7 @@ app.post('/api/newcomment', function(req, res) {
 app.get('/api/commentlist/:id', function(req, res) {
     const postId = req.params.id;
 
-    const sql = 'SELECT * FROM comments WHERE postId = ? ORDER BY commentId DESC'
+    const sql = 'SELECT users.userId, content, createdAt, name FROM comments JOIN users ON comments.userId = users.userId WHERE postId = ? ORDER BY commentId DESC;'
     pool.query(sql, [postId], (err, rows) => {
         if (err) {
             console.error('DB 에러:', err);
