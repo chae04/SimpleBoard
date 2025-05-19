@@ -9,7 +9,12 @@ const postBoard = (requestData) => {
     },
     body: JSON.stringify(requestData),
   })
-    .then((response) => response.json())
+    .then((response) => {
+      if (response.ok) {
+        alert('게시물 등록 성공');
+          window.location.href = `/home`;
+      }
+    })
     .catch((error) => {
       console.error("게시물 등록 Error: ", error);
       alert("게시물 등록 중 오류가 발생했습니다.");
@@ -98,7 +103,6 @@ window.onload = async function() {
     }
 
     postBoard(newData);
-    window.location.href = `/home`;
   })
 
   // 돌아가기버튼 클릭
