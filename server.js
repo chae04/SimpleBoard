@@ -92,7 +92,6 @@ app.post('/api/register', function(req, res) {
             console.error('비밀번호 암호화 에러:', err);
             return res.status(500).json({message: '암호화 실패'});
         }
-        console.log('암호화된 비밀번호', hashedPW);
 
         const sql = 'INSERT INTO users (userId, password, name) VALUES (?, ?, ?)';
         pool.query(sql, [userId, hashedPW, name], (err, result) => {
