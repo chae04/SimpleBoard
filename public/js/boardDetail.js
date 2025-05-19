@@ -195,7 +195,7 @@ window.onload = async function() {
   postedAt.innerHTML += data.postedAt.substring(0, 10);
 
   const content = document.getElementById('content');
-  content.innerHTML += data.content;
+  content.innerHTML += data.content.replace(/\n/g, '<br/>');
 
   const comment = document.getElementById('comment');
 
