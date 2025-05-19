@@ -39,6 +39,22 @@ window.onload = async function() {
     let userId, checkedId;
     let check = 0;
 
+    const passwordInput = document.getElementById('password');
+    const checkPasswordInput = document.getElementById('checkPassword');
+    const pwCheckMessage = document.getElementById('pwCheckMessage');
+    let password = document.getElementById('password').value;
+
+    checkPassword.addEventListener('input', () => {
+        if (passwordInput.value == checkPasswordInput.value) {
+            pwCheckMessage.innerHTML = '일치';
+            pwCheckMessage.style.color = 'green';
+        }
+        else {
+            pwCheckMessage.innerHTML = '불일치';
+            pwCheckMessage.style.color = 'red';
+        }
+    })
+
     // 아이디 중복 확인
     checkIdBtn.addEventListener('click', async function(e) {
         e.preventDefault();
@@ -75,7 +91,7 @@ window.onload = async function() {
         e.preventDefault();
 
         userId = document.getElementById('userId').value;
-        let password = document.getElementById('password').value;
+        password = document.getElementById('password').value;
         let name = document.getElementById('name').value;
 
         // id입력 확인
