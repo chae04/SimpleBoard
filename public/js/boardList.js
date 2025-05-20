@@ -76,6 +76,32 @@ window.onload = async function() {
         tableBody.innerHTML += arr[i];
     };
 
+    // 로그아웃
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', async function() {
+        if (confirm('로그아웃 하시겠습니까?') == false) {
+            return false
+        }
+        else {
+            fetch(`${API_URL}/api/logout`, {
+                method: 'POST',
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message == '로그아웃 성공') {
+                    alert('로그아웃 되었습니다.');
+                    window.location.href = '/';
+                }
+                else {
+                    alert('로그아웃에 실패하였습니다.');
+                }
+            })
+            .catch(error => {
+                console.log('로그아웃 에로: ', error);
+                alert('로그아웃 중 에러가 발생하였습니다.');
+            })
+        }
+    })
 }
 
 function reply_click(clicked_id) {    

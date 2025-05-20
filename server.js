@@ -79,6 +79,16 @@ app.get('/api/user-info', (req, res) => {
     }
 })
 
+app.post('/api/logout', function(req, res) {
+    req.session.destroy(function(err) {
+        if (err) {
+            console.error('세션 파괴 에러:', err);
+            return res.status(500).json({message: '로그아웃 실패'});
+        }
+        res.status(200).json({ message: '로그아웃 성공' });
+    })
+})
+
 // 회원가입
 app.get('/join', function(req, res) {
     res.sendFile(__dirname + '/public/join.html');
@@ -102,7 +112,6 @@ app.post('/api/register', function(req, res) {
             res.status(200).json({message: '사용자 등록 완료'});
         })
     });        
-    
 })
 
 // 회원가입 아이디 중복 확인
