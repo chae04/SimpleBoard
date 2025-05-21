@@ -73,3 +73,18 @@ button:hover {
     background-color: rgb(157, 173, 205);
     color: white;
 }
+
+.pw {
+    display: flex;
+    flex-direction: row;
+    width: 60%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#showPw, #showPw2 {
+    width: auto;
+    height: 30px;
+    margin-top: 0;
+    margin-left: 5px;
+}

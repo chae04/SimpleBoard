@@ -95,6 +95,7 @@ thead {
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
     background-color: white;
     border-top: 1px solid  rgb(157, 173, 205);
     padding: 10px 0;
@@ -133,4 +134,22 @@ thead {
 
 #logoutBtn:hover {
     color: rgb(95, 123, 178);
+}
+
+#prePageNum, #nextPageNum {
+    color: black;
+    border: none;
+    width: 25px;
+    height: 25px;
+    margin: 5px;
+    background-color: white;
+}
+
+#prePageNum:hover, #nextPageNum:hover {
+    color: rgb(95, 123, 178);
+    cursor: pointer;
+}
+
+button {
+    cursor: pointer;
 }

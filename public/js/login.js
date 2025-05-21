@@ -26,6 +26,14 @@ const loginUser = (requestData) => {
 };
 
 window.onload = async function() {
+  const showPw = document.getElementById('showPw');
+  const passwordInput = document.getElementById('password');
+
+  // 비밀번호 보기/안보기
+  showPw.addEventListener('click', () => {
+    if (passwordInput.type == "password") passwordInput.type = "text";
+    else passwordInput.type = "password";
+  })
 
   // 로그인버튼 클릭
   loginBtn.addEventListener('click', function(e) {

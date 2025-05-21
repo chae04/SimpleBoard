@@ -12,11 +12,14 @@
     <form id="loginForm">
         <h2 id="formTitle">로그인</h2>
 
-        <label for="userId">아이디</label>
-        <input type="text" id="userId">
-        
-        <label for="password">비밀번호</label>
-        <input type="password" id="password">
+        <label for="userId">아이디 <span style="color: gray; font-size: 0.8em;">(영문/숫자만 가능)</span></label>
+        <input type="text" id="userId" oninput="this.value=this.value.replace(/[^a-zA=Z0-9]/g,'')">
+
+        <div id="pw">
+            <label for="password">비밀번호 <span style="color: gray; font-size: 0.8em;">(영문/숫자만 가능)</label>
+            <input type="checkbox" id="showPw">
+        </div>
+        <input type="password" id="password" oninput="this.value=this.value.replace(/[^a-zA=Z0-9]/g,'')">
 
         <button id="loginBtn">로그인</button>
         <button id="joinBtn">회원가입</button>

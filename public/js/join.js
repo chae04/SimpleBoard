@@ -43,7 +43,10 @@ window.onload = async function() {
     const checkPasswordInput = document.getElementById('checkPassword');
     const pwCheckMessage = document.getElementById('pwCheckMessage');
     let password = document.getElementById('password').value;
+    const showPw = document.getElementById('showPw')
+    const showPw2 = document.getElementById('showPw2')
 
+    // 비밀번호 재확인
     checkPassword.addEventListener('input', () => {
         if (passwordInput.value == checkPasswordInput.value) {
             pwCheckMessage.innerHTML = '일치';
@@ -53,6 +56,17 @@ window.onload = async function() {
             pwCheckMessage.innerHTML = '불일치';
             pwCheckMessage.style.color = 'red';
         }
+    })
+
+    // 비밀번호 보기/안보기
+    showPw.addEventListener('click', () => {
+        if (passwordInput.type == "password") passwordInput.type = "text";
+        else passwordInput.type = "password";
+    })
+
+    showPw2.addEventListener('click', () => {
+        if (checkPasswordInput.type == "password") checkPasswordInput.type = "text";
+        else checkPasswordInput.type = "password";
     })
 
     // 아이디 중복 확인

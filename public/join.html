@@ -11,16 +11,22 @@
 <body id="joinBody">
     <form id="joinForm">
         <h2 id="formTitle">회원가입</h2>
-        <label for="userId">아이디</label>
-        <input type="text" id="userId">
+        <label for="userId">아이디 <span style="color: gray; font-size: 0.8em;">(영문/숫자만 가능)</span></label>
+        <input type="text" id="userId" oninput="this.value=this.value.replace(/[^a-zA=Z0-9]/g,'')">
         <button id="checkIdBtn">중복확인</button>
 
-        <label for="password">비밀번호</label>
-        <input type="password" id="password">
+        <div class="pw">
+            <label for="password">비밀번호 <span style="color: gray; font-size: 0.8em;">(영문/숫자만 가능)</span></label>
+            <input type="checkbox" id="showPw">
+        </div>
+        <input type="password" id="password" oninput="this.value=this.value.replace(/[^a-zA=Z0-9]/g,'')">
 
-        <label for="checkPassword">비밀번호 확인</label>
+        <div class="pw">
+            <label for="checkPassword">비밀번호 확인</label>
+            <input type="checkbox" id="showPw2">
+        </div>
         <div id="pwCheckBox">
-            <input type="password" id="checkPassword">
+            <input type="password" id="checkPassword"  oninput="this.value=this.value.replace(/[^a-zA=Z0-9]/g,'')">
             <span id="pwCheckMessage">불일치</span>
         </div>
 
