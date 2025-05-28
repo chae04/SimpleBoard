@@ -1,5 +1,6 @@
 ## 초기 설정
 - npm install
+- mysql -u root -p postBoard < dump.sql
 
 ## 실행
 - node server.js
