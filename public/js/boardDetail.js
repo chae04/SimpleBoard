@@ -212,7 +212,7 @@ window.onload = async function() {
         for(i=0; i < commentData.length; i++) {
           commentListHtml += `
           <div class="comments">
-            ${commentData[i].name}: ${commentData[i].content} 
+            ${commentData[i].name}: ${commentData[i].content}
             <div class="commentInfo">
               <span style="color: grey;">(${commentData[i].createdAt.substring(0, 10)})</span>
               ${loginData.userId == commentData[i].userId ? `<button class="delComment" onClick="handleComment(${commentData[i].commentId})">삭제</button>` : ''}
@@ -225,6 +225,14 @@ window.onload = async function() {
         comment.innerHTML += '<p class="comments">아직 댓글이 없습니다</p>';
       }
     })
+
+  // 댓글 최대 길이 제한
+  commentInput.addEventListener("input", function() {
+    if (commentInput.value.length > 400) {
+      alert("댓글은 최대 400자까지 입력할 수 있습니다.");
+      commentInput.value = commentInput.value.slice(0, 400);
+    }
+  })
 
   // 좋아요 버튼 클릭
   likeBtn.addEventListener('click', async function(e) {
