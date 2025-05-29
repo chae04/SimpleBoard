@@ -13,7 +13,7 @@
 }
 
 #formTitle {
-    margin-bottom: 1%;
+    margin-bottom: 3%;
 }
 
 #joinForm > label {
@@ -30,7 +30,7 @@
     justify-content: flex-start;
     align-items: center;
     padding-top: 50px;
-    height: 50%;
+    height: 500px;
     width: 40%;
 }
 

@@ -17,7 +17,7 @@ app.use(session({
 }))
 
 app.listen(port, function() {   // listen(서버띄울 포트번호, 띄운 후 실행할 코드)
-    console.log('listening on 3000');
+    console.log('listening on http://localhost:3000/');
 });
 
 // 로그인 상태인지 확인하는 함수

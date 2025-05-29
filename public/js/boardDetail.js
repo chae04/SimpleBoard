@@ -214,7 +214,7 @@ window.onload = async function() {
           <div class="comments">
             ${commentData[i].name}: ${commentData[i].content}
             <div class="commentInfo">
-              <span style="color: grey;">(${commentData[i].createdAt.substring(0, 10)})</span>
+              <span style="color: grey; width: 100px;">(${commentData[i].createdAt.substring(0, 10)})</span>
               ${loginData.userId == commentData[i].userId ? `<button class="delComment" onClick="handleComment(${commentData[i].commentId})">삭제</button>` : ''}
             </div>
           </div>`;
