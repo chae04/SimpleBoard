@@ -7,8 +7,8 @@
 2. 데이터베이스 생성
     ```
     mysql -u root -p
-    CREATE DATABASE postboard; 
-    USE postboard; 
+    CREATE DATABASE postBoard; 
+    USE postBoard; 
     exit;
     ```
 3. 테이블 생성
